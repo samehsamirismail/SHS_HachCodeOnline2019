@@ -49,7 +49,7 @@ Each run writes a `.out` file next to its input, checks it with the scorer and p
 
 ## Scores
 
-Scores from the scorer in this repository. "This version" is a full run of the current code, which takes about 3.5 minutes on a laptop-class machine. "Best committed" is the best output file saved during the contest.
+Scores from the scorer in this repository. "This version" is a full run of the current code, which took about 3.5 minutes in testing. "Best committed" is the best output file saved during the contest.
 
 | Data set | This version | Best committed | From |
 |---|---:|---:|---|
