@@ -46,6 +46,7 @@
     <Compile Include="InputReader.cs" />
     <Compile Include="Problem.cs" />
     <Compile Include="Program.cs" />
+    <Compile Include="Scorer.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
