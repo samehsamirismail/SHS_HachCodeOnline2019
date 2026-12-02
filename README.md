@@ -49,15 +49,15 @@ Each run writes a `.out` file next to its input, checks it with the scorer and p
 
 ## Scores
 
-Scores from the scorer in this repository, for the best output files committed during the contest:
+Scores from the scorer in this repository. "This version" is a full run of the current code, which takes about 3.5 minutes on a laptop-class machine. "Best committed" is the best output file saved during the contest.
 
-| Data set | Best score | From |
-|---|---:|---|
-| A, example | 2 | ou19 |
-| B, lovely landscapes | 63,441 | ou1 |
-| C, memorable moments | 1,473 | ou19 |
-| D, pet pictures | 336,643 | ou19 |
-| E, shiny selfies | 341,487 | ou19 |
-| Total | 743,046 | |
+| Data set | This version | Best committed | From |
+|---|---:|---:|---|
+| A, example | 2 | 2 | ou19 |
+| B, lovely landscapes | 24,699 | 63,441 | ou1 |
+| C, memorable moments | 1,479 | 1,473 | ou19 |
+| D, pet pictures | 376,666 | 336,643 | ou19 |
+| E, shiny selfies | 341,586 | 341,487 | ou19 |
+| Total | 744,432 | 743,046 | |
 
 The ou19 run on its own scores 703,938. The files in ou4 break the slide rules and score nothing.
