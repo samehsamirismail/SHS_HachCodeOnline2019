@@ -152,6 +152,8 @@ namespace HashCodeOnline
             int maxScore = 0;
             int maxIndex = 0;
 
+            if (slides.Count == 0) return;
+
             int sn = 0;
             Slide currSlide = slides[sn];
             orderedSlides.Add(currSlide);
@@ -174,14 +176,11 @@ namespace HashCodeOnline
 
                 while ( i < slidePass)
                 {
-                    if(sn != i)
+                    int score = currSlide.CalcScore(slides[i]);
+                    if(score > maxScore)
                     {
-                        int score = currSlide.CalcScore(slides[i]);
-                        if(score > maxScore)
-                        {
-                            maxScore = score;
-                            maxIndex = i;
-                        }
+                        maxScore = score;
+                        maxIndex = i;
                     }
                     i++;
                 }
@@ -198,26 +197,12 @@ namespace HashCodeOnline
         
         private void Output(string outFileName)
         {
-            File.AppendAllText(outFileName, orderedSlides.Count() + Environment.NewLine);
-
-            //Console.WriteLine(slides.Count());
-
-            string photoOut = "";
-
+            // overwrite: appending to an old file from a previous run made the output invalid
+            var sb = new StringBuilder();
+            sb.AppendLine(orderedSlides.Count.ToString());
             foreach (Slide s in orderedSlides)
-            {
-                
-                foreach(Photo p in s.photos)
-                {
-
-                    photoOut += p.i + " ";
-                }
-
-                File.AppendAllText(outFileName, photoOut + Environment.NewLine);
-                //Console.WriteLine(photoOut);
-
-                photoOut = "";
-            }
+                sb.AppendLine(string.Join(" ", s.photos.Select(p => p.i)));
+            File.WriteAllText(outFileName, sb.ToString());
         }
     }
 
@@ -230,56 +215,16 @@ namespace HashCodeOnline
 
         public int CalcScore(Slide s)
         {
-            int score = 0;
+            int common = Tags.Count(t => s.Tags.Contains(t));
+            return Math.Min(common, Math.Min(Tags.Count - common, s.Tags.Count - common));
+        }
 
-            int intersection = 0;
-            int leftIntersection = 0;
-            int rightIntersection = 0;
+        private HashSet<string> tagSet;
 
-            List<string> leftTags = new List<string>(), rightTags = new List<string>();
-
-            foreach(Photo p in this.photos)
-            {
-                foreach(string tag in p.tags)
-                {
-                    var exists = leftTags.Find(t => t.Equals(tag));
-
-                    if (exists == null) leftTags.Add(tag);
-                }
-            }
-
-            foreach (Photo p in s.photos)
-            {
-                foreach (string tag in p.tags)
-                {
-                    var exists = rightTags.Find(t => t.Equals(tag));
-
-                    if (exists == null) rightTags.Add(tag);
-                }
-            }
-
-            foreach(string lt in leftTags)
-            {
-                foreach(string rt in rightTags)
-                {
-                    if (lt.Equals(rt)) intersection++;
-                    else leftIntersection++;
-                }
-            }
-
-            foreach (string rt in rightTags)
-            {
-                foreach (string lt in leftTags)
-                {
-                    if (!rt.Equals(lt)) rightIntersection++;
-                }
-            }
-
-            score = Math.Min(intersection, leftIntersection);
-            score = Math.Min(score, rightIntersection);
-            // get score between slide photos and new photo
-
-            return score;
+        // union of the tags of the slide's one or two photos
+        public HashSet<string> Tags
+        {
+            get { return tagSet ?? (tagSet = new HashSet<string>(photos.SelectMany(p => p.tags))); }
         }
 
         //public List<int> photos;
